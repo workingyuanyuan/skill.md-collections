@@ -114,6 +114,7 @@ export class FigureManager {
 
   // 依頁面排版結果，建立此跨頁的圖
   async showSpread(spreadPages, layouts) {
+    const gen = this.spreadGen = (this.spreadGen || 0) + 1; // 翻頁（hideAll）會換掉這個編號
     this.active = [];
     for (const [side, num] of [['L', spreadPages[0]], ['R', spreadPages[1]]]) {
       const lay = layouts[num];
@@ -142,7 +143,7 @@ export class FigureManager {
     this.lastDemo = null;
     // 逐筆描線，再升起；升起之後紙籤才貼上
     await Promise.all(act.map((f, i) => this.drawIn(f, i * 0.25)));
-    if (this.active !== act) return; // 描線途中已經翻頁
+    if (this.active !== act || this.spreadGen !== gen) return; // 描線途中已經翻頁（hideAll 可能還在降下，active 尚未清空）
     for (const f of act) if (f.tab) f.tab.visible = true;
     this.syncTabs();
   }
@@ -263,12 +264,13 @@ export class FigureManager {
 
   // 翻頁前：降下並淡出
   async hideAll() {
+    this.spreadGen = (this.spreadGen || 0) + 1; // 還在描線的 showSpread 之後不再貼紙籤
     if (this.demo) await this.endDemo('leave');
     const act = this.active;
     for (const f of act) if (f.tab) f.tab.visible = false;
     await Promise.all(act.map((f) => this.lower(f, 0.35)));
     await this.anim(0.18, (t) => { for (const f of act) { f.U.uFade.value = 1 - t; f.U.uFace.value = 1 - t; } });
-    for (const f of act) { for (const st of f.stakes || []) st.visible = false; f.root.visible = false; f.state = 'hidden'; f.moveGen = (f.moveGen || 0) + 1; f.U.uDraw.value = 0; f.api.reset?.(); for (const s of f.spills) s.visible = false; }
+    for (const f of act) { if (f.tab) f.tab.visible = false; for (const st of f.stakes || []) st.visible = false; f.root.visible = false; f.state = 'hidden'; f.moveGen = (f.moveGen || 0) + 1; f.U.uDraw.value = 0; f.api.reset?.(); for (const s of f.spills) s.visible = false; }
     this.active = [];
     this.pen.visible = false;
   }
