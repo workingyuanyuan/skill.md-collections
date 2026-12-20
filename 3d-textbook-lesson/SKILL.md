@@ -1,6 +1,7 @@
 ---
 name: "3d-textbook-lesson"
 description: 把教科書 PDF 的一個章節，做成教師上課投影用的 3D 互動課本（three.js 靜態網頁）：一本攤開的立體書，書頁上的內容以墨水線稿浮起，老師點一下圖說旁的紙籤，整段示範就自動播放。只要使用者提供教科書 PDF 或章節，並想把它做成 3D 教材、互動課本、上課投影教材或電子書，就使用這個 skill，即使使用者沒有明確說「3D」或「skill」也一樣。
+disable-model-invocation: true
 ---
 
 # 3D 互動課本
