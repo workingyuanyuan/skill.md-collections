@@ -82,13 +82,6 @@ class App {
     for (const p of Object.values(PAGES)) { const r = find(p.blocks); if (r) return r; }
     return null;
   }
-  figTitle(id) {
-    const b = this.blockOf(id);
-    if (!b) return id;
-    if (b.caption) return b.caption.replace(/\s+/g, ' ');
-    if (b.t === 'table') return '表：' + (b.cols || []).map((c) => String(c).replace(/\n/g, '')).join('／');
-    return id;
-  }
   tableModule(id, r) { return tableModule(this, id, r); }
 
   tocItems() {
@@ -146,7 +139,6 @@ class App {
     return rc.intersectObjects(objs, true).filter((h) => shown(h.object));
   }
   findInteract(o) { while (o) { if (o.userData && o.userData.interact) return o; o = o.parent; } return null; }
-  findFig(o) { while (o) { if (o.userData && o.userData.figId) return this.figures.live.get(o.userData.figId); o = o.parent; } return null; }
 
   pageHit(e) {
     const hits = this.pick(e, [this.book.leftPage, this.book.rightPage]);
@@ -257,7 +249,7 @@ class App {
     if (hits.length) {
       const io = this.findInteract(hits[0].object);
       if (io && io.userData.interact.click) { io.userData.interact.click(hits[0].point); this.hovered = null; return; } // 點了之後鏡頭會動，虛線框先收掉
-      if (this.findFig(hits[0].object)) return; // 點到模型本身：不做事（示範從圖說旁的紙籤開始）
+      return; // 點到模型本身：不做事（示範從圖說旁的紙籤開始）
     }
     const ph = this.pageHit(e);
     if (ph && typeof ph.key === 'number') {
