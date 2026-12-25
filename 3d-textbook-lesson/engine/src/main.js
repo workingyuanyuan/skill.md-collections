@@ -316,7 +316,6 @@ class App {
 const app = new App();
 window.book = {
   app,
-  ready: () => new Promise((res) => { const c = () => (app.ready ? res(true) : setTimeout(c, 50)); c(); }),
   goto: (p) => app.gotoPage(p),
   spread: (i) => app.turnToSpread(i),
   fig: (id) => app.figures.live.get(id),
@@ -390,7 +389,6 @@ window.book = {
   // 頁面上有佔位、卻沒有對應模組的圖（表格有通用模組，不算）
   missingFigs: () => Object.values(app.layouts).flatMap((l) => Object.keys(l.figs)).filter((id) => !app.figures.registry.has(id)),
   overflow: () => Object.fromEntries(Object.entries(app.layouts).map(([k, v]) => [k, v.overflow])),
-  mag: (x, y, on = true) => { app.stage.mag.on = on; app.stage.mag.x = x; app.stage.mag.y = y; app.stage.mag.r = Math.round(Math.min(app.stage.w, app.stage.h) * 0.15); },
   cam: () => ({ ...app.rig.cur, target: app.rig.cur.target.toArray() }),
 };
 app.init().catch((e) => { console.error(e); const d = document.querySelector('.loading'); if (d) d.textContent = '載入失敗：' + e.message; });
