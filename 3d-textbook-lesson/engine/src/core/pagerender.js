@@ -288,7 +288,6 @@ export class PageRenderer {
         return y + H + 8;
       }
       case 'teacherFlow': {
-        if (b.title) { text(ctx, (state.teacher ? '⊕' : ''), x, y + 12, { font: 'hand' }, 11, PEN); }
         const runs = (b.title ? `{⊕${b.title}|t}` + (b.text ? '\n' : '') : '') + (b.text ? `{${b.text.replace(/[{}]/g, '')}|t}` : '');
         const h = this.para(env, runs, x, w, y, { font: 'hand', size: 10.5, lineH: 15.5, tracking: 0.3, align: 'left', color: PEN });
         return y + h + 3;
