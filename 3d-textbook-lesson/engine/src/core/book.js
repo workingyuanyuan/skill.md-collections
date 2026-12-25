@@ -13,7 +13,6 @@ export const SPREADS = (() => {
 })();
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
 function clothTextures() {
   const S = 512;
@@ -79,7 +78,6 @@ export class Book {
     this.group = new THREE.Group();
     stage.scene.add(this.group);
     this.spread = 0;
-    this.openT = 0; // 0 闔上，1 攤開
     this.texCache = new Map();
     this.build();
     this.setOpen(0);
@@ -90,7 +88,6 @@ export class Book {
     const BUMP = 2.2; // 紙面凹凸的強度
     const cloth = clothTextures();
     const clothMat = new THREE.MeshPhysicalMaterial({ map: cloth.map, normalMap: cloth.nm, normalScale: new THREE.Vector2(0.35, 0.35), roughness: 0.78, sheen: 0.6, sheenRoughness: 0.5, sheenColor: new THREE.Color('#8aa4c8'), envMapIntensity: 0.6 });
-    this.clothMat = clothMat;
     const edgeMat = new THREE.MeshStandardMaterial({ map: edgeTexture(), roughness: 0.9 });
     const paperMat = new THREE.MeshStandardMaterial({ color: PAPER, roughness: 0.95 });
     const boardGeo = new RoundedBoxGeometry(W + OVER, BOARD_T, H + OVER * 2, 2, 0.008);
@@ -216,7 +213,6 @@ export class Book {
 
   // 開書程度：0 闔上，1 攤開
   setOpen(t) {
-    this.openT = t;
     const ang = (1 - t) * -Math.PI; // 闔上：繞 z 轉 -π（向右蓋上）
     this.pivot.rotation.z = ang;
     for (const hp of this.headbands) hp.rotation.z = ang / 2;
@@ -273,7 +269,6 @@ export class Book {
       const zt = zrow / H; // -0.5..0.5
       for (let c = 0; c <= S; c++) {
         const i = r * (S + 1) + c;
-        const s = c / S;
         if (c > 0) {
           const sm = (c - 0.5) / S;
           let phi = theta - dir * lag * Math.pow(sm, 1.25) * (1 + 0.35 * zt * dir);
@@ -281,7 +276,7 @@ export class Book {
           const ds = W / S;
           x += Math.cos(phi) * ds; y += Math.sin(phi) * ds;
         }
-        p.setXYZ(i, x, y + s * 0.0, zrow);
+        p.setXYZ(i, x, y, zrow);
       }
     }
     p.needsUpdate = true;
@@ -317,15 +312,6 @@ export class Book {
     }
     return true;
   }
-
-  // 依跨頁取得頁面中心（世界座標）
-  pageOrigin(side) { return new THREE.Vector3(side === 'L' ? -W : 0, PAPER_Y, -H / 2); }
-  // pt 座標 → 世界座標（頁面左上角為原點）
-  ptToWorld(side, x, y) {
-    const o = this.pageOrigin(side);
-    return new THREE.Vector3(o.x + (x / PT_W) * W, PAPER_Y, o.z + (y / PT_H) * H);
-  }
-  sideOfPage(num) { const [l, r] = SPREADS[this.spread]; return num === l ? 'L' : num === r ? 'R' : null; }
 }
 
 // 扉頁與空白頁
