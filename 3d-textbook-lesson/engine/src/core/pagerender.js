@@ -75,7 +75,6 @@ export class PageRenderer {
     ctx.setTransform(TEX_SCALE, 0, 0, TEX_SCALE, 0, 0);
     this.paper(ctx, num);
     const out = { canvas, figs: {}, tables: {}, gloss: [], hot: [], overflow: 0, notes: [] };
-    if (!page) return out;
     const left = num % 2 === 0;
     const env = { ctx, num, state, out, left, tcount: 0 };
     const blocks = page.blocks || [];
