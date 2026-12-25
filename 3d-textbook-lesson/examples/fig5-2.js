@@ -51,7 +51,6 @@ export default {
       gr.add(arrow);
       const lbl = k.label(text, { size: 0.04, color: k.CONCEPT[key].color, bg: '#fbf7ee' });
       lbl.position.set(0, 0.11, -bw * 0.85); gr.add(lbl);
-      gr.userData = { belt, arrow, lbl, key };
       hub.add(gr);
       return gr;
     };
