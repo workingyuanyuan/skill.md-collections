@@ -104,7 +104,6 @@ export class Book {
     // 右書頁堆
     const blockMats = [edgeMat, paperMat, paperMat, paperMat, edgeMat, edgeMat];
     const blockGeo = new THREE.BoxGeometry(W - 0.004, BLOCK_H, H);
-    this.fixEdgeUV(blockGeo);
     const rb = new THREE.Mesh(blockGeo, blockMats);
     rb.position.set(W / 2 + 0.002, BOARD_T + BLOCK_H / 2, 0);
     rb.castShadow = rb.receiveShadow = true;
@@ -178,12 +177,6 @@ export class Book {
     this.leafBack = new THREE.Mesh(backGeo, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.92, side: THREE.BackSide, envMapIntensity: 0.2, bumpMap: paperBump(), bumpScale: BUMP }));
     for (const m of [this.leafFront, this.leafBack]) { m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true; m.visible = false; m.position.y = PAPER_Y + 0.0012; g.add(m); }
     this.leafSeg = SEG; this.leafRows = ROWS;
-  }
-
-  fixEdgeUV(geo) {
-    // 書口紋理：讓紙層線條沿頁面方向
-    const uv = geo.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 1, uv.getY(i) * 1);
   }
 
   texFor(key) {
