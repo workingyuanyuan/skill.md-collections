@@ -26,8 +26,7 @@ export class PaperLayer {
 // ---------- 示範桌卡 ----------
 const CARD_PX = 700;
 export class DeskCard {
-  constructor(layer, stage) {
-    this.stage = stage;
+  constructor(layer) {
     this.el = document.createElement('div');
     this.el.className = 'deskcard';
     this.el.title = '點一下：暫停／繼續（空白鍵）';
@@ -66,7 +65,6 @@ export class DeskCard {
       let fs = 26;
       while (say.scrollHeight > say.clientHeight + 1 && fs > 16) { fs -= 1.5; say.style.fontSize = fs + 'px'; }
     }
-    this.pivot.visible = true;
     this.el.classList.toggle('paused', !!paused);
   }
   hide() { this.pivot.visible = false; this.key = null; }

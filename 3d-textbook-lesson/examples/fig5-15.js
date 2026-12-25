@@ -13,7 +13,6 @@ export default {
     // ---------- 雲（立起的雲形厚板＋支柱） ----------
     const CZ = -0.105, CB = 0.1, CW = 0.3, CH = 0.14, CT = 0.026;
     const sh = new THREE.Shape();
-    const bumps = [[-0.11, 0.035, 0.04], [-0.055, 0.075, 0.05], [0.02, 0.09, 0.055], [0.085, 0.06, 0.045], [0.125, 0.03, 0.03]];
     sh.moveTo(-0.15, 0); sh.lineTo(0.15, 0);
     sh.absarc(0.125, 0.03, 0.03, -Math.PI / 2, Math.PI * 0.55, false);
     sh.absarc(0.085, 0.06, 0.045, -0.2, Math.PI * 0.75, false);
@@ -21,17 +20,14 @@ export default {
     sh.absarc(-0.06, 0.07, 0.048, 0.35, Math.PI * 1.05, false);
     sh.absarc(-0.12, 0.035, 0.035, Math.PI * 0.45, Math.PI * 1.5, false);
     sh.lineTo(-0.15, 0);
-    void bumps;
     const cloud = k.extrude(sh, CT, { wash: '#dcecf8', bevel: 0.006, curveSegments: 20, hatch: 0.5 });
     cloud.position.set(0, CB, CZ - CT / 2); hub.add(cloud);
-    const posts = [];
     for (const sx of [-1, 1]) {
-      const p = k.cyl(0.006, 0.007, CB + 0.01, { wash: 'slate' }); p.position.set(sx * 0.085, 0, CZ); hub.add(p); posts.push(p);
+      const p = k.cyl(0.006, 0.007, CB + 0.01, { wash: 'slate' }); p.position.set(sx * 0.085, 0, CZ); hub.add(p);
       const f = k.cyl(0.016, 0.019, 0.006, { wash: 'slate' }); f.position.set(sx * 0.085, 0, CZ); hub.add(f);
     }
 
     // ---------- 服務圖示徽章（依原圖：搜尋、齒輪、下載、分享、通訊、耳機） ----------
-    const INK = k.INK;
     const drawIcon = (c, i, cx, cy, s, col = '#1f6f9e') => {
       c.save(); c.translate(cx, cy); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = s * 0.12; c.lineCap = 'round'; c.lineJoin = 'round';
       if (i === 0) { // 搜尋（放大鏡）
@@ -74,14 +70,12 @@ export default {
     });
 
     // ---------- 裝置 ----------
-    const devCanvas = (w, h) => k.canvasTex(w, h);
-    const dev = [];
     const mkSlate = (w, h, wash) => {
       const g = new THREE.Group();
       const t = 0.007;
       const body = k.rbox(w, t, h, Math.min(w, h) * 0.12, { wash });
       g.add(body);
-      const ct = devCanvas(Math.round(256 * w / Math.max(w, h)), Math.round(256 * h / Math.max(w, h)));
+      const ct = k.canvasTex(Math.round(256 * w / Math.max(w, h)), Math.round(256 * h / Math.max(w, h)));
       const sc = k.screen(w * 0.86, h * 0.84, ct); sc.rotation.x = -Math.PI / 2; sc.position.y = t + 0.0012; g.add(sc);
       return { g, ct };
     };
@@ -98,7 +92,6 @@ export default {
     const phone1 = mkStanding(-0.205, 0.075, 0.034, 0.068, 'slate');
     const tablet = mkStanding(0.0, 0.095, 0.075, 0.054, 'slate');
     const phone2 = mkStanding(0.207, 0.075, 0.034, 0.066, 'slate');
-    tablet.g.rotation.y = 0; // 橫放
     const mon = k.parts.monitor({ w: 0.11 }); mon.position.set(-0.105, 0, 0.045); hub.add(mon);
     // 筆電（自建：共用零件的螢幕蓋會向下轉入機身）
     const lap = new THREE.Group(); lap.position.set(0.108, 0, 0.075); hub.add(lap);

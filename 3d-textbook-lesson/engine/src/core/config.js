@@ -17,7 +17,6 @@ export const PAPER = '#f6efe0';
 export const INK = '#1c2433';
 export const VERMILION = '#9a3b2a';
 export const PEN = '#b5302a';      // 教師朱筆
-export const PAPER_RGB = [0xf6 / 255, 0xef / 255, 0xe0 / 255];
 
 // 概念色：課文關鍵詞、模型、選取發光共用（定義在 content/chapter.js）
 export const CONCEPT = CHAPTER.concepts;

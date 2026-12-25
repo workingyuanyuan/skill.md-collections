@@ -27,7 +27,7 @@ def build(path, wght=None):
     if wght is not None and 'fvar' in f:
         f = instancer.instantiateVariableFont(f, {'wght': wght})
     cmap = f.getBestCmap()
-    missing = [c for c in chars if ord(c) not in cmap and not c.isspace() and ord(c) not in (0x9fff, 0xf900)]
+    missing = [c for c in chars if ord(c) not in cmap and not c.isspace()]
     opt = subset.Options(); opt.flavor = 'woff2'; opt.layout_features = ['*']; opt.name_IDs = ['*']; opt.notdef_outline = True
     s = subset.Subsetter(opt); s.populate(text=text); s.subset(f)
     b = io.BytesIO(); f.flavor = 'woff2'; f.save(b)

@@ -14,14 +14,9 @@ function sideTab(x, y, w, leftPage) {
   return { x: px, y, w: TAB.w, h: TAB.h };
 }
 const BODY = { size: 11, lineH: 19.6, tracking: 1.15 };
-const SMALL = { size: 9.6, lineH: 16, tracking: 0.6 };
 
 const optLetter = (i) => `(${'ABCDEFG'[i]})`;
 const optStr = (opts) => opts.map((o, i) => optLetter(i) + o).join('　');
-function rr(ctx, x, y, w, h, r) {
-  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-}
 // 手繪感的墨線（輕微抖動）
 function inkRect(ctx, x, y, w, h, lw = 0.8, color = INK) {
   ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineJoin = 'round';
@@ -76,7 +71,6 @@ export class PageRenderer {
     ctx.setTransform(TEX_SCALE, 0, 0, TEX_SCALE, 0, 0);
     this.paper(ctx, num);
     const out = { canvas, figs: {}, tables: {}, gloss: [], hot: [], overflow: 0, notes: [] };
-    if (!page) return out;
     const left = num % 2 === 0;
     const env = { ctx, num, state, out, left, tcount: 0 };
     const blocks = page.blocks || [];
@@ -164,7 +158,7 @@ export class PageRenderer {
       text(ctx, ans, x + w / 2, y + h * 0.78, { font: 'hand', weight: 500 }, size * 1.15, PEN, 'center');
     } else {
       ctx.save(); ctx.setLineDash([1.5, 1.8]); ctx.strokeStyle = 'rgba(28,36,51,0.45)'; ctx.lineWidth = 0.6;
-      rr(ctx, x + 0.5, y + 1, w - 1, h - 2, 2); ctx.stroke(); ctx.restore();
+      ctx.beginPath(); ctx.roundRect(x + 0.5, y + 1, w - 1, h - 2, 2); ctx.stroke(); ctx.restore();
     }
   }
 
@@ -290,7 +284,6 @@ export class PageRenderer {
         return y + H + 8;
       }
       case 'teacherFlow': {
-        if (b.title) { text(ctx, (state.teacher ? '⊕' : ''), x, y + 12, { font: 'hand' }, 11, PEN); }
         const runs = (b.title ? `{⊕${b.title}|t}` + (b.text ? '\n' : '') : '') + (b.text ? `{${b.text.replace(/[{}]/g, '')}|t}` : '');
         const h = this.para(env, runs, x, w, y, { font: 'hand', size: 10.5, lineH: 15.5, tracking: 0.3, align: 'left', color: PEN });
         return y + h + 3;
@@ -557,12 +550,10 @@ export class PageRenderer {
     ctx.fillStyle = '#e8a33a'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 58, y); ctx.lineTo(x + 66, y + 11); ctx.lineTo(x + 58, y + 22); ctx.lineTo(x, y + 22); ctx.closePath(); ctx.fill();
     text(ctx, '節練習', x + 6, y + 16, { font: 'serif', weight: 700 }, 13, INK);
     const top = y + 26;
-    let yy = top + 6;
     const pad = 12;
-    const items = b.items.map((it, i) => ({ it, i }));
     const draw = (dry) => {
       let cy = top + 6;
-      for (const { it, i } of items) {
+      for (const [i, it] of b.items.entries()) {
         const qid = `${id}.${i}`;
         const hasBlank = /＿＿/.test(it.q);
         if (!hasBlank) {
