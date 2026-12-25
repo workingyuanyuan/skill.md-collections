@@ -108,11 +108,8 @@ export class Stage {
     const desk = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ map: wood.map, bumpMap: wood.bump, bumpScale: 1.4, roughness: 0.62, metalness: 0, envMapIntensity: 0.6 }));
     desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true; desk.userData.desk = true;
     scene.add(desk);
-    this.desk = desk;
 
     // 後製
-    const size = new THREE.Vector2();
-    r.getSize(size);
     const rt = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 0 });
     const comp = this.composer = new EffectComposer(r, rt);
     // 環境光遮蔽（N8AO，同時負責場景渲染）
@@ -134,7 +131,6 @@ export class Stage {
     // 放大鏡
     this.zoomRT = new THREE.WebGLRenderTarget(512, 512, { type: THREE.HalfFloatType, samples: 4 });
     this.zoomCam = this.camera.clone();
-    this.zoomCam.layers.enableAll();
     this.mag = { on: false, x: 0, y: 0, r: 150, zoom: 2.2 };
     this.magPass = new ShaderPass({
       uniforms: { tDiffuse: { value: null }, tZoom: { value: null }, uC: { value: new THREE.Vector2() }, uR: { value: 150 }, uRes: { value: new THREE.Vector2(1, 1) }, uOn: { value: 0 }, uExp: { value: 1 } },
