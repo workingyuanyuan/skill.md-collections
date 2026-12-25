@@ -201,7 +201,6 @@ try {
     await wait(500);
     await shot(`s${sp}`);
     const figs = await figsNow();
-    const ids = figs.map((f) => f.id);
     const c0 = await cam(`跨頁${sp}`);
     // 模型升起後的佔地：不跨過書溝、不超出書頁、彼此不重疊
     const boxes = await ev(() => { const a = window.book.app; return a.figures.active.map((f) => { const b = a.figures.subjectBox(f); return { id: f.id, side: f.side, x0: b.min.x, x1: b.max.x, z0: b.min.z, z1: b.max.z }; }); });
