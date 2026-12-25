@@ -17,10 +17,6 @@ const BODY = { size: 11, lineH: 19.6, tracking: 1.15 };
 
 const optLetter = (i) => `(${'ABCDEFG'[i]})`;
 const optStr = (opts) => opts.map((o, i) => optLetter(i) + o).join('　');
-function rr(ctx, x, y, w, h, r) {
-  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-}
 // 手繪感的墨線（輕微抖動）
 function inkRect(ctx, x, y, w, h, lw = 0.8, color = INK) {
   ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineJoin = 'round';
@@ -162,7 +158,7 @@ export class PageRenderer {
       text(ctx, ans, x + w / 2, y + h * 0.78, { font: 'hand', weight: 500 }, size * 1.15, PEN, 'center');
     } else {
       ctx.save(); ctx.setLineDash([1.5, 1.8]); ctx.strokeStyle = 'rgba(28,36,51,0.45)'; ctx.lineWidth = 0.6;
-      rr(ctx, x + 0.5, y + 1, w - 1, h - 2, 2); ctx.stroke(); ctx.restore();
+      ctx.beginPath(); ctx.roundRect(x + 0.5, y + 1, w - 1, h - 2, 2); ctx.stroke(); ctx.restore();
     }
   }
 
