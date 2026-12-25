@@ -99,7 +99,6 @@ const hoverTab = async (id) => {
 };
 const clickTab = async (id) => { const h = await hoverTab(id); if (h.ok) await page.mouse.click(h.x, h.y); return h; };
 const waitStep = (i, ms = 7000) => until((n) => { const d = window.book.demoInfo(); return !!d && d.i === n; }, ms, i);
-// 等這一步的動畫做完、鏡頭停妥
 // 等示範自己播完。判斷「卡住」看的是進展而不是總時間：步數或階段超過 stallMs 沒有變化才算卡住，
 // 電腦一時變慢只會播得久一點，不會被當成卡住。播完回傳 null，否則回傳停在哪裡的說明
 const PHASE = { busy: '動畫還沒結束', settle: '鏡頭還沒停妥', hold: '停留中' };
