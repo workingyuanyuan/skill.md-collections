@@ -283,7 +283,6 @@ export class Book {
     this.leafGeo.computeVertexNormals();
   }
 
-  /** 翻到指定跨頁；beforeTurn/afterTurn 由外部處理模型降下與升起 */
   async turnTo(target, dur = 1.0) {
     target = Math.max(0, Math.min(SPREADS.length - 1, target));
     if (target === this.spread) return false;
