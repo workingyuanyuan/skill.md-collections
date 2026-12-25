@@ -192,8 +192,6 @@ export function lineMaterial(U = DEFAULT_U, width = 1.4, col = INK, opts = {}) {
   m.uniforms.resolution = RES;
   const range = { value: new THREE.Vector2(opts.o0 ?? 0, opts.o1 ?? 1) };
   m.userData.range = range;
-  const baseW = width;
-  m.userData.baseW = baseW;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, { uRise: U.uRise, uPaperY: U.uPaperY, uRootInv: U.uRootInv, uDraw: U.uDraw, uFade: U.uFade, uRange: range });
     sh.vertexShader = sh.vertexShader
@@ -287,9 +285,8 @@ export function label(text, opts = {}) {
   const cv = makeTextCanvas(text, opts);
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
-  const lines = String(text).split('\n').length;
   const size = opts.size || 0.035;
-  const h = size * (cv.height / (72 * 1.25 * lines)) * lines / 1.0;
+  const h = size * cv.height / (72 * 1.25);
   const w = h * cv.width / cv.height;
   const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: THREE.DoubleSide });
   const persist = { value: opts.persist ? 1 : 0 };
