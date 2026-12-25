@@ -14,7 +14,6 @@ function sideTab(x, y, w, leftPage) {
   return { x: px, y, w: TAB.w, h: TAB.h };
 }
 const BODY = { size: 11, lineH: 19.6, tracking: 1.15 };
-const SMALL = { size: 9.6, lineH: 16, tracking: 0.6 };
 
 const optLetter = (i) => `(${'ABCDEFG'[i]})`;
 const optStr = (opts) => opts.map((o, i) => optLetter(i) + o).join('　');
@@ -557,12 +556,10 @@ export class PageRenderer {
     ctx.fillStyle = '#e8a33a'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 58, y); ctx.lineTo(x + 66, y + 11); ctx.lineTo(x + 58, y + 22); ctx.lineTo(x, y + 22); ctx.closePath(); ctx.fill();
     text(ctx, '節練習', x + 6, y + 16, { font: 'serif', weight: 700 }, 13, INK);
     const top = y + 26;
-    let yy = top + 6;
     const pad = 12;
-    const items = b.items.map((it, i) => ({ it, i }));
     const draw = (dry) => {
       let cy = top + 6;
-      for (const { it, i } of items) {
+      for (const [i, it] of b.items.entries()) {
         const qid = `${id}.${i}`;
         const hasBlank = /＿＿/.test(it.q);
         if (!hasBlank) {
