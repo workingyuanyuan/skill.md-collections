@@ -2,7 +2,6 @@
 // drawPaper 把斑駁、細顆粒和彎曲的纖維畫進頁面貼圖（文字之後才印上去，所以不影響文字銳利度）；
 // paperBump 產生可平鋪的凹凸貼圖，讓紙面對窗光有細微的明暗反應。
 import * as THREE from 'three';
-import { PAPER } from './config.js';
 
 const rng = (seed) => { let s = (Math.abs(Math.floor(seed)) % 2147483646) + 1; return () => ((s = (s * 16807) % 2147483647) / 2147483647); };
 
