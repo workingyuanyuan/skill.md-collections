@@ -45,7 +45,7 @@ class App {
     this.stage = new Stage(document.getElementById('app'));
     this.renderer = new PageRenderer(PAGES);
     this.book = new Book(this.stage, (key, canvas) => this.pageCanvas(key, canvas));
-    this.rig = new CameraRig(this.stage.camera, this.stage.renderer.domElement);
+    this.rig = new CameraRig(this.stage.camera);
     this.figures = new FigureManager(this);
     for (const f of FIGS) this.figures.register(f);
     this.ui = new UI(this);

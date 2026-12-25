@@ -13,9 +13,8 @@ const BOOK_BOX = new THREE.Box3(new THREE.Vector3(-1.62, 0, -1.12), new THREE.Ve
 const READ_SAFE = { x0: -0.78, x1: 0.78, y0: -0.7, y1: 0.78 };
 
 export class CameraRig {
-  constructor(camera, dom) {
+  constructor(camera) {
     this.cam = camera;
-    this.dom = dom;
     this.view = 'stereo';
     this.baseTarget = new THREE.Vector3(0, PAPER_Y, 0.05);
     // 目前值與目標值
