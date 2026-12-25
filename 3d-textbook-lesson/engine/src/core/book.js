@@ -80,7 +80,6 @@ export class Book {
     stage.scene.add(this.group);
     this.spread = 0;
     this.openT = 0; // 0 闔上，1 攤開
-    this.busy = false;
     this.texCache = new Map();
     this.build();
     this.setOpen(0);
@@ -292,8 +291,7 @@ export class Book {
   /** 翻到指定跨頁；beforeTurn/afterTurn 由外部處理模型降下與升起 */
   async turnTo(target, dur = 1.0) {
     target = Math.max(0, Math.min(SPREADS.length - 1, target));
-    if (target === this.spread || this.busy) return false;
-    this.busy = true;
+    if (target === this.spread) return false;
     while (this.spread !== target) {
       const fwd = target > this.spread;
       const from = this.spread, to = from + (fwd ? 1 : -1);
@@ -317,7 +315,6 @@ export class Book {
       this.leafFront.visible = this.leafBack.visible = false;
       this.spread = to;
     }
-    this.busy = false;
     return true;
   }
 
