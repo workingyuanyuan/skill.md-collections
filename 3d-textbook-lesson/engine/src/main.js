@@ -218,7 +218,6 @@ class App {
     //   示範中：空白鍵暫停／繼續；→ PageDown 立刻換下一步；← PageUp 回上一步並暫停；Esc 結束
     //   平時：← → PageUp PageDown 翻頁；Enter 示範這個跨頁的下一張圖；Esc 回到預設距離
     window.addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'INPUT') return;
       const k = e.key;
       const figs = this.figures, demo = figs.demo;
       if ((k === ' ' || k === 'Enter') && e.target.tagName === 'BUTTON') return;
