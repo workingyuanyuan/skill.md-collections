@@ -116,24 +116,11 @@ export class CameraRig {
 
   // 依包圍盒計算可完整入鏡的距離：每個候選距離都讓包圍盒中心落在安全區中心，再檢查八個角
   fitDist(box, azDeg, elDeg, safe = this.safe) {
-    const c = box.getCenter(new THREE.Vector3());
     const cam = this.cam.clone();
     const corners = [];
     for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(new THREE.Vector3(x, y, z));
-    const el = elDeg * D2R, az = azDeg * D2R;
-    const dir = new THREE.Vector3(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
-    const wantX = (safe.x0 + safe.x1) / 2, wantY = (safe.y0 + safe.y1) / 2;
-    const tgt = new THREE.Vector3();
-    const place = (d) => {
-      cam.up.set(0, 1, 0);
-      if (elDeg > 89) cam.up.set(-Math.sin(az), 0, -Math.cos(az));
-      cam.position.copy(c).addScaledVector(dir, d); cam.lookAt(c); cam.updateMatrixWorld();
-      const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
-      const upv = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
-      const halfH = Math.tan(cam.fov * D2R / 2) * d, halfW = halfH * cam.aspect;
-      tgt.copy(c).addScaledVector(right, -wantX * halfW).addScaledVector(upv, -wantY * halfH);
-      cam.position.copy(tgt).addScaledVector(dir, d); cam.lookAt(tgt); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
-    };
+    let tgt;
+    const place = (d) => { tgt = this.aim(box, azDeg, elDeg, d, safe); this.place(cam, tgt, d, azDeg, elDeg); };
     const fits = (d) => {
       place(d);
       for (const p of corners) {
@@ -145,7 +132,7 @@ export class CameraRig {
     let lo = 0.15, hi = 60;
     for (let i = 0; i < 44; i++) { const mid = (lo + hi) / 2; if (fits(mid)) hi = mid; else lo = mid; }
     place(hi);
-    return { dist: hi, target: tgt.clone() };
+    return { dist: hi, target: tgt };
   }
 
   // 指定距離時，讓包圍盒中心落在安全範圍中心的目標點
