@@ -107,7 +107,7 @@ export class UI {
     const a = this.app;
     this.paper = new PaperLayer(a.stage);
     a.stage.paper = this.paper;
-    this.deskCard = new DeskCard(this.paper, a.stage);
+    this.deskCard = new DeskCard(this.paper);
     const el = this.deskCard.el;
     // 桌卡上沒有按鈕：點一下暫停，再點一下繼續
     el.addEventListener('click', () => a.figures.togglePause());
