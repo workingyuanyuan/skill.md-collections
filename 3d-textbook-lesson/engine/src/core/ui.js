@@ -71,7 +71,6 @@ export class UI {
       this.btn('全螢幕', '全螢幕（F）', () => a.fullscreen()),
       this.btn('？', '操作說明', () => { this.closeMenus(); this.help.classList.toggle('open'); }),
     );
-    this.toolbar = tb;
     this.root.append(tb, this.help);
     this.syncViews();
   }
@@ -163,15 +162,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1d14;font-family:"N
 .pbtn:active{transform:translateY(2px);box-shadow:none;}
 .pbtn.on{background:var(--ink);color:var(--paper);}
 .pbtn.nav{font-size:18px;padding:5px 13px;}
-.pbtn:disabled{opacity:.4;cursor:default;outline:none;}
 .toolbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:7px 10px;white-space:nowrap;background:rgba(246,239,224,.96);border:2px solid var(--ink);border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.35);}
 .toolbar .sep{flex:none;width:2px;height:26px;background:rgba(28,36,51,.25);margin:0 2px;}
 .pagelbl{min-width:92px;text-align:center;font:700 19px "NSerif",serif;}
 .help{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 30px));padding:18px 22px;display:none;font:500 17px/1.7 "NSerif",serif;border-radius:12px;cursor:pointer;}
 .help.open{display:block;}
 .help h3{margin:0 0 6px;font-size:21px;}
-.popmenu{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);padding:10px;display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;}
-.pbtn.wide{text-align:left;font-size:17px;}
 .toc{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);width:min(560px,92vw);max-height:70vh;overflow:auto;padding:12px 14px;}
 .toc-h{font:700 22px "NSerif",serif;margin-bottom:8px;border-bottom:1.5px solid var(--ink);padding-bottom:6px;}
 .toc-i{display:flex;justify-content:space-between;width:100%;background:none;border:none;font:500 18px "NSerif",serif;color:var(--ink);padding:5px 4px;cursor:pointer;text-align:left;}
@@ -182,5 +178,4 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a1d14;font-family:"N
 .gcard{position:fixed;display:none;width:320px;padding:12px 14px;background:var(--paper);border:2px solid var(--ink);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none!important;font-size:17px;line-height:1.55;}
 .gt{font:700 20px "NSerif",serif;border-bottom:1.5px solid var(--ink);margin-bottom:6px;}
 .ge{margin-top:6px;color:#2b4f7a;}
-.loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--paper);font:500 22px "NSerif",serif;}
 `;
