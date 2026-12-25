@@ -50,8 +50,6 @@ function toChars(runs) {
   return out;
 }
 
-function isCJK(ch) { return /[⺀-鿿豈-﫿＀-￯　-〿]/.test(ch); }
-
 function groupChars(chars) {
   // 1) 拉丁字串、數字合成一個單位；空白單獨成一個可斷點
   const units = [];
@@ -144,7 +142,6 @@ export function layout(ctx, runs, opts) {
     const align = opts.align || 'justify';
     if (align === 'justify' && !L.last && L.groups.length > 1) gap = (room - L.w) / (L.groups.length - 1);
     if (align === 'center') x = x0 + (room - L.w) / 2;
-    if (align === 'right') x = x0 + (room - L.w);
     const items = [];
     for (const g of L.groups) {
       for (const c of g.chars) { items.push({ ch: c.ch, x, w: c.w, st: c.st }); x += c.w; }
@@ -163,7 +160,6 @@ export function layout(ctx, runs, opts) {
 export function drawLayout(ctx, lay, x0, y0, opts, layers = {}) {
   const size = opts.size;
   const gloss = [];
-  const tracking = opts.tracking ?? size * 0.08;
   ctx.textBaseline = 'alphabetic';
   for (const L of lay.lines) {
     const base = y0 + L.y + size * 0.88 + ((lay.lineH - size) * 0.35);
