@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { WPT, PAPER_Y, CONCEPT, WASH, INK, PAPER, FONT } from './config.js';
 import { inkMesh, inkMaterial, flatMaterial, label as mkLabel, linesFromPositions, setGlow, color, depthMaterial, outline } from './ink.js';
 
-const EASE = {
+export const EASE = {
   linear: (t) => t,
   inOut: (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2),
   out: (t) => 1 - Math.pow(1 - t, 3),

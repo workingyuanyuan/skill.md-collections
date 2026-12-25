@@ -3,9 +3,7 @@ import * as THREE from 'three';
 import { PAGE_W, PAGE_H, PT_W, PT_H, PAPER_Y, WPT, CONCEPT, INK, VERMILION, FONT, DEMO_PACE, TAB } from './config.js';
 import { drawPaper } from './paperfx.js';
 import { figUniforms, setGlow, spillDecal, color } from './ink.js';
-import { makeKit } from './kit.js';
-
-const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+import { makeKit, EASE } from './kit.js';
 
 // ---------- 「示範」紙籤 ----------
 // 貼在圖說旁的一小張紙片：點一下開始示範，示範中變成「結束」。位置由排版決定（pagerender.js 的 r.tab）
@@ -203,18 +201,6 @@ export class FigureManager {
     return p;
   }
 
-  anim(dur, fn) {
-    return new Promise((res) => {
-      const t0 = performance.now();
-      const step = () => {
-        const t = Math.min(1, (performance.now() - t0) / (dur * 1000));
-        fn(t);
-        if (t < 1) requestAnimationFrame(step); else res();
-      };
-      requestAnimationFrame(step);
-    });
-  }
-
   async drawIn(inst, delay = 0) {
     const U = inst.U;
     if (inst.state === 'up') return;
@@ -225,7 +211,7 @@ export class FigureManager {
     U.uRise.value = 0; U.uFace.value = 0;
     this.pen.visible = true; inst.inking = true;
     const dDraw = Math.min(1.6, 0.6 + inst.lines.length * 0.012);
-    await this.anim(dDraw, (t) => {
+    await this.app.book.anim(dDraw, (t) => {
       U.uDraw.value = t;
       const p = this.penAt(inst, t);
       if (p) this.pen.position.lerp(p, 0.5);
@@ -233,7 +219,7 @@ export class FigureManager {
     U.uDraw.value = 1;
     inst.inking = false;
     this.pen.visible = this.active.some((f) => f.inking);
-    await this.anim(0.35, (t) => { U.uFace.value = t; });
+    await this.app.book.anim(0.35, (t) => { U.uFace.value = t; });
     U.uFace.value = 1;
     await this.raise(inst);
   }
@@ -245,7 +231,7 @@ export class FigureManager {
     const g = inst.moveGen = (inst.moveGen || 0) + 1;
     inst.state = 'rising';
     const s = U.uRise.value;
-    await this.anim(dur * (1 - s), (t) => { if (inst.moveGen === g) U.uRise.value = s + (1 - s) * ease(t); });
+    await this.app.book.anim(dur * (1 - s), (t) => { if (inst.moveGen === g) U.uRise.value = s + (1 - s) * EASE.inOut(t); });
     if (inst.moveGen !== g) return;
     U.uRise.value = 1; inst.state = 'up'; inst.raised = true;
     inst.api.onRaised?.();
@@ -257,7 +243,7 @@ export class FigureManager {
     const g = inst.moveGen = (inst.moveGen || 0) + 1;
     inst.state = 'lowering';
     const s = U.uRise.value;
-    await this.anim(dur * s, (t) => { if (inst.moveGen === g) U.uRise.value = s * (1 - ease(t)); });
+    await this.app.book.anim(dur * s, (t) => { if (inst.moveGen === g) U.uRise.value = s * (1 - EASE.inOut(t)); });
     if (inst.moveGen !== g) return;
     U.uRise.value = 0; inst.state = 'down'; inst.raised = false;
   }
@@ -269,7 +255,7 @@ export class FigureManager {
     const act = this.active;
     for (const f of act) if (f.tab) f.tab.visible = false;
     await Promise.all(act.map((f) => this.lower(f, 0.35)));
-    await this.anim(0.18, (t) => { for (const f of act) { f.U.uFade.value = 1 - t; f.U.uFace.value = 1 - t; } });
+    await this.app.book.anim(0.18, (t) => { for (const f of act) { f.U.uFade.value = 1 - t; f.U.uFace.value = 1 - t; } });
     for (const f of act) { if (f.tab) f.tab.visible = false; for (const st of f.stakes || []) st.visible = false; f.root.visible = false; f.state = 'hidden'; f.moveGen = (f.moveGen || 0) + 1; f.U.uDraw.value = 0; f.api.reset?.(); for (const s of f.spills) s.visible = false; }
     this.active = [];
     this.pen.visible = false;
