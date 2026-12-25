@@ -339,11 +339,9 @@ export function makeKit(app, inst) {
       const leg = k.arrow(a, c, { r: 0.0035, head: 0.0001, wash: 'grey' });
       g.add(leg);
     }
-    const lat = [];
     for (let i = 1; i < 6; i++) {
       const y = h * i / 6, s = b + (tp - b) * (i / 6);
-      lat.push(new THREE.Vector3(-s, y, -s), new THREE.Vector3(s, y, -s), new THREE.Vector3(s, y, s), new THREE.Vector3(-s, y, s), new THREE.Vector3(-s, y, -s));
-      g.add(k.line(lat.splice(0), { width: 1.1 }));
+      g.add(k.line([new THREE.Vector3(-s, y, -s), new THREE.Vector3(s, y, -s), new THREE.Vector3(s, y, s), new THREE.Vector3(-s, y, s), new THREE.Vector3(-s, y, -s)], { width: 1.1 }));
     }
     for (let i = 0; i < 3; i++) {
       const ant = k.box(0.012, h * 0.16, 0.006, { wash: '#f0ece2' });
