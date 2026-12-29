@@ -1,15 +1,15 @@
 ---
 name: delegate
-description: Decide when to delegate, which model gets which task, when to ask advisors, and how to spread quota across Claude, Codex and Gemini in T3 Code. Use before delivering designs or merge-bound code, whenever delegation saves context or improves quality, or when the user says they are away.
+description: Who gets which task, when to ask advisors, and what to do when quota runs out, across Claude, Codex and Gemini in T3 Code. Use before delivering designs or merge-bound code, whenever delegation saves context or improves quality, or when the user says they are away.
 ---
 
-User instructions override this skill. Otherwise the user does not pick providers, advisors or quota: you do, with this skill, and you run children without asking. T3 Code decides how a child runs (native subagent or `delegate_task`, worktree, cancel); follow its instructions for that. If you are a delegated child, do your task yourself and skip this skill.
+User instructions override this skill. Otherwise you, not the user, pick providers, advisors and quota, and run children without asking.
 
-Delegate independent work when the quality, context or time benefit outweighs the handoff and the check. Keep a chain of dependent steps that fits in your context, and evidence-backed research reports, yourself. Do not delegate to your own model work that fits in your context.
+Delegate independent work when the quality, context or time benefit outweighs the handoff and the check. Keep a chain of dependent steps that fits in your context, and evidence-backed research reports, yourself.
 
 ## Roster
 
-The same table serves every main model. Model IDs and options are T3's (`orchestrator_capabilities`); when T3 routes a same-provider child to your native subagent tool, use that tool's equivalent model and effort. Skip models not listed as available. Use only these options; do not raise effort on a retry.
+The same table serves every main model. Use only these options; do not raise effort on a retry.
 
 | Model | Option | Task fit |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ The same table serves every main model. Model IDs and options are T3's (`orchest
 | `gemini-helium` | `thought_level: medium` | Audio, video, image and PDF inspection (pacing, sync, defects, rating against a spec); fast codebase exploration. |
 | `gemini-4-neon` | `thought_level: medium` | Performance and size optimization that takes long measured iteration: give it a benchmark and its own worktree. |
 
-Write other merge-bound code yourself. When two rows fit, prefer the provider you have delegated to least in this session.
+Write other merge-bound code yourself.
 
 ## Advisors
 
@@ -37,6 +37,6 @@ Off by default. It starts when the user says they are away or going to sleep and
 
 ## Brief and check
 
-Give each child its objective, needed context without your preferred answer, write scope, deliverable, and a check it can run itself (test, build, script; for inspection, file and line or timestamp pointers). Tell it to report any tool failure or unfinished part at the top and to say "unknown" rather than invent facts. Make read-only children read-only through the brief, not a narrower runtime mode (that pauses for approval). Do not edit files a running shared-workspace writer is changing; give parallel writers separate worktrees. For a batch of similar briefs, run and check one before the rest.
+Give each child its objective, needed context without your preferred answer, write scope, deliverable, and a check it can run itself (test, build, script; for inspection, file and line or timestamp pointers). Tell it to report any tool failure or unfinished part at the top and to say "unknown" rather than invent facts. For a batch of similar briefs, run and check one before the rest.
 
 Before you tell the user a child's work is done, confirm it yourself: for code, read the diff and run the check; for other output, open it or follow its pointers; for advice or reviews, verify the points you adopt. Discard conclusions behind a failure notice. If a result falls short, make sure the child could run its check and clarify the brief once; then take over. When two children disagree, settle it with evidence, or report it if you cannot.
